@@ -6,7 +6,7 @@
 
 Paste a suspicious SMS, WhatsApp message, email or link and get an instant risk score, a plain-language explanation of the red flags, and clear steps to stay safe.
 
-[**🔗 Live Demo**](https://YOUR-USERNAME.github.io/ai-scam-shield/) · [Report a Bug](https://github.com/YOUR-USERNAME/ai-scam-shield/issues) · [Request a Feature](https://github.com/YOUR-USERNAME/ai-scam-shield/issues)
+[**🔗 Live Demo**](https://niranjan24-km.github.io/ai-scam-shield/) · [Report a Bug](https://github.com/niranjan24-km/ai-scam-shield/issues) · [Request a Feature](https://github.com/niranjan24-km/ai-scam-shield/issues)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Made with](https://img.shields.io/badge/made%20with-HTML%20%2B%20JS-blue)
@@ -97,4 +97,4 @@ Released under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-Built by **YOUR NAME** · [GitHub](https://github.com/YOUR-USERNAME) · [LinkedIn](https://linkedin.com/in/YOUR-PROFILE)
+Built by **NIRANJAN S** · [GitHub](https://github.com/niranjan24-km) · [LinkedIn](https://linkedin.com/in/niranjan-s-5a9818340/)
