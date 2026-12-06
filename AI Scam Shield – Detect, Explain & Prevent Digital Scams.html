@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI Scam Shield: detect, explain and prevent digital scams.">
+<title>AI Scam Shield – Detect, Explain &amp; Prevent Digital Scams</title>
+<style>
+:root{--bg:#f6faf7;--card:#fff;--tx:#10231a;--mu:#5b6f64;--em:#0b7a55;--gold:#b8860b;--bd:#d8e6dd;--hi:#c62828;--md:#e08600;--lo:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1511;--card:#13241c;--tx:#e8f3ec;--mu:#9bb3a6;--em:#2fd29a;--gold:#e5b94a;--bd:#24402f;--hi:#ff6b6b;--md:#ffb142;--lo:#5fd38d}}
+:root[data-theme="dark"]{--bg:#0b1511;--card:#13241c;--tx:#e8f3ec;--mu:#9bb3a6;--em:#2fd29a;--gold:#e5b94a;--bd:#24402f;--hi:#ff6b6b;--md:#ffb142;--lo:#5fd38d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:1.6rem;margin:.2em 0}h1 span{color:var(--gold)}h3{margin:.8em 0 .3em}
+.sub{color:var(--mu);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+nav button{white-space:nowrap}nav button.on{background:var(--em);color:#fff;border-color:var(--em)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;cursor:pointer}
+button.p{background:var(--em);color:#fff;border-color:var(--em);font-weight:600}
+.chip{font-size:.85rem;padding:5px 10px}
+.meter{height:14px;border-radius:8px;background:var(--bd);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;transition:width .5s}
+.v{font-size:1.25rem;font-weight:700}
+.flag{border-left:4px solid var(--md);padding:8px 12px;margin:10px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.flag b{display:block}.flag small{color:var(--mu)}
+ul{padding-left:20px}li{margin:4px 0}
+.mu{color:var(--mu);font-size:.88rem}a{color:var(--em)}.hid{display:none}
+details{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{border-color:var(--lo);background:rgba(46,125,50,.15)}.opt.no{border-color:var(--hi);background:rgba(198,40,40,.15)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.stats div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:1.4rem;color:var(--em)}
+.hi{color:var(--hi)}.md{color:var(--md)}.lo{color:var(--lo)}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>🛡️ AI Scam <span>Shield</span></h1><button id="th" aria-label="Toggle theme">🌓</button></header>
+<p class="sub">Detect, Explain &amp; Prevent digital scams. Runs fully in your browser; nothing is uploaded.</p>
+<nav id="nav">
+<button data-t="scan" class="on">🔍 Scan message</button><button data-t="link">🔗 Link check</button><button data-t="lib">📚 Scam library</button><button data-t="quiz">🧠 Quiz</button><button data-t="help">🚨 I was scammed</button>
+</nav>
+
+<section id="scan" class="tab">
+<div class="card">
+<label for="t"><b>Paste the suspicious SMS, WhatsApp, email or call script</b></label>
+<textarea id="t" placeholder="e.g. Your SBI account will be blocked today. Update KYC now: http://bit.ly/xyz"></textarea>
+<div class="row"><button class="p" id="go">Analyze</button><button id="clr">Clear</button>
+<span class="mu" style="align-self:center">Examples:</span>
+<button class="chip" data-s="0">KYC</button><button class="chip" data-s="1">Digital arrest</button><button class="chip" data-s="2">Job</button><button class="chip" data-s="3">Lottery</button><button class="chip" data-s="4">Investment</button></div>
+</div>
+<div id="out" class="card hid" aria-live="polite">
+<div class="v" id="verdict"></div><div class="meter"><i id="bar"></i></div><div class="mu" id="score"></div>
+<h3>Why this looks suspicious</h3><div id="flags"></div>
+<h3>What to do now</h3><ul id="tips"></ul>
+<div class="row"><button id="cp">📋 Copy report summary</button><button id="sh">📤 Share warning</button></div>
+</div>
+<div class="card"><div class="row" style="margin:0;justify-content:space-between"><b>Your session stats</b><button class="chip" id="rs">Reset</button></div>
+<div class="stats"><div><b id="s1">0</b>Scanned</div><div><b id="s2" class="hi">0</b>High risk</div><div><b id="s3" class="md">0</b>Suspicious</div><div><b id="s4" class="lo">0</b>Clean</div></div>
+<div id="hist" class="mu" style="margin-top:10px"></div></div>
+</section>
+
+<section id="link" class="tab hid">
+<div class="card"><label for="u"><b>Check a link before you tap it</b></label>
+<input type="text" id="u" placeholder="https://sbi-kyc-update.xyz/login" autocomplete="off">
+<div class="row"><button class="p" id="gu">Check link</button></div>
+<div id="uo" class="hid" style="margin-top:12px"><div class="v" id="uv"></div><div class="mu" id="ud"></div><div id="uf"></div></div></div>
+<div class="card"><h3 style="margin-top:0">Quick link rules</h3><ul>
+<li>Read the part just before the first single “/”. That is the real site.</li>
+<li><code>sbi.co.in.verify-now.xyz</code> belongs to <b>verify-now.xyz</b>, not SBI.</li>
+<li>Official banks never send login links by SMS or WhatsApp.</li></ul></div>
+</section>
+
+<section id="lib" class="tab hid"><div class="card" id="libc"></div></section>
+
+<section id="quiz" class="tab hid"><div class="card" id="qc"></div></section>
+
+<section id="help" class="tab hid">
+<div class="card"><h3 style="margin-top:0">If money has gone: act in the first hour</h3>
+<ol>
+<li><b>Call 1930</b> (National Cyber Crime Helpline) and give transaction IDs. Speed helps freeze the money.</li>
+<li><b>Call your bank</b> or use its app to block cards, UPI and net banking.</li>
+<li><b>File a complaint</b> at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> with screenshots, numbers, links and receipts.</li>
+<li><b>Change passwords</b> for email, banking and social accounts. Turn on two-step verification.</li>
+<li><b>Remove remote-access or unknown apps</b> (AnyDesk, TeamViewer, any .apk) and run a phone security scan.</li>
+<li><b>Report the number/SMS</b> on <a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener">Sanchar Saathi</a>.</li>
+<li>If threatened or in danger, call <b>112</b>. Tell a family member or friend. Fraud is not your fault.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">Evidence checklist</h3><ul>
+<li>Screenshots of chats, SMS, call logs and the scammer’s number/UPI ID</li><li>Bank statement showing the debit, with date, amount and UTR/transaction ID</li><li>Any website links, app names and payment QR codes used</li></ul>
+<p class="mu">Never pay anyone who offers to “recover” your money for a fee. That is a second scam.</p></div>
+</section>
+
+<p class="mu">Heuristic educational tool. A low score does not guarantee safety. Always verify through official apps and numbers.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=[
+{k:"Asks for OTP, PIN or password",w:30,re:/\b(otp|one[- ]time password|upi pin|cvv|pin\b|password|passcode)\b/i,why:"Banks never ask you to share OTPs, PINs or passwords. Sharing one lets the scammer approve payments as you.",tip:"Never share OTP/PIN/CVV with anyone, even someone claiming to be the bank."},
+{k:"Fake KYC / account-block threat",w:25,re:/(kyc|account.{0,25}(block|suspend|freeze|deactivat)|(block|suspend|freeze|deactivat).{0,25}account|pan.{0,15}(update|expire)|sim.{0,20}(block|deactivat))/i,why:"Fake KYC or blocking warnings push you to click a link or call the scammer.",tip:"Open your bank’s official app or visit a branch. Ignore links in messages."},
+{k:"Urgency or pressure",w:15,re:/(urgent|immediately|within \d+ ?(hours?|hrs?|minutes?|mins?)|today only|last chance|act now|expires? (today|soon)|final (notice|warning))/i,why:"Artificial deadlines stop you from thinking and checking facts.",tip:"Pause for 10 minutes and verify through an official channel."},
+{k:"Digital arrest / authority impersonation",w:35,re:/(digital arrest|cbi|narcotics|customs|trai\b|enforcement directorate|cyber ?crime (branch|police)|arrest warrant|money laundering|parcel.{0,30}(seized|drugs|illegal)|video call.{0,30}(police|officer|statement))/i,why:"“Digital arrest” is a scam. No agency arrests or interrogates people over video call or demands money to close a case.",tip:"Hang up. Call 1930 and tell a family member. Never stay on a video call as instructed."},
+{k:"Prize, lottery or free gift",w:28,re:/(lottery|you (have )?won|congratulations|lucky (draw|winner)|prize|jackpot|free (gift|iphone|recharge)|cashback.{0,20}claim)/i,why:"You can’t win a contest you never entered. These end with a “processing fee” demand.",tip:"Ignore and delete. Never pay to receive a prize."},
+{k:"Upfront fee for job, loan or reward",w:28,re:/(registration fee|processing fee|security deposit|advance (fee|payment)|pay .{0,20}to (receive|claim|release|get)|work from home.{0,60}(earn|₹|rs\.?|inr)|part[- ]time job.{0,60}(earn|daily|per day)|like.{0,15}(youtube|videos?|reviews?).{0,40}(earn|paid|task))/i,why:"Genuine employers and lenders don’t charge first. “Task” jobs escalate to deposit demands.",tip:"Never pay to get a job or loan. Verify the company on its official website."},
+{k:"Payment request or UPI collect",w:22,re:/(collect request|scan (this )?(qr|code)|send (money|₹|rs\.?)|pay (₹|rs\.?|inr)\s?\d|upi id|refund.{0,30}(click|link|scan)|gift ?cards?)/i,why:"Scanning a QR or approving a “collect” request sends money out. Receiving money never needs a PIN.",tip:"Decline unknown collect requests. Never scan QR codes to “receive” money."},
+{k:"Remote-access or APK install request",w:30,re:/(anydesk|teamviewer|quicksupport|rustdesk|screen ?share|install .{0,20}(apk|app)|\.apk\b)/i,why:"Remote-access or sideloaded apps give scammers control of your phone and banking apps.",tip:"Install apps only from Play Store/App Store. Remove any such app now."},
+{k:"Crypto or guaranteed returns",w:22,re:/(guaranteed (returns?|profit)|double your (money|investment)|\d{2,}% (daily|weekly|monthly)|crypto.{0,30}(invest|trading|profit)|stock tips?.{0,30}(vip|group|sure)|insider (tip|info))/i,why:"No real investment guarantees returns. Fake trading groups show fake profits, then block withdrawals.",tip:"Invest only via SEBI-registered platforms. Check at sebi.gov.in."},
+{k:"Family emergency or romance bait",w:18,re:/(i(’|')?m (in|stuck|arrested)|new number|this is my new).{0,60}(need|send|transfer|help).{0,30}(money|₹|rs|urgent)|(lonely|investment partner|gift parcel from abroad)/i,why:"Impersonating relatives or romantic interests is a common route to emotional manipulation.",tip:"Call the person on their known number before sending anything."}
+];
+const SHORT=/\b(bit\.ly|tinyurl\.com|t\.co|goo\.gl|cutt\.ly|rb\.gy|is\.gd|shorturl\.at)\b/i;
+const BADTLD=/\.(xyz|top|click|loan|work|gq|tk|ml|cf|ga|icu|buzz|rest|monster|site|online)(\/|:|$)/i;
+const BRANDS=/(sbi|hdfc|icici|axis|paytm|phonepe|gpay|amazon|flipkart|income-?tax|epfo|uidai|aadhaar|irctc|trai|rbi)/i;
+const SAMPLES=[
+"SBI Alert: Your account will be blocked today! Update KYC immediately: http://sbi-kyc-update.xyz/login and share the OTP received.",
+"This is CBI officer. A parcel in your name contains illegal drugs. You are under digital arrest. Stay on video call and transfer Rs. 85,000 for verification.",
+"Congratulations! Part time work from home, earn Rs. 5000 per day by liking YouTube videos. Pay registration fee of Rs. 500 to start: bit.ly/earnfast",
+"You have won a lucky draw prize of Rs. 25,00,000! Pay processing fee Rs. 2,000 to claim. Scan QR to receive.",
+"Join our VIP stock tips group. Guaranteed returns, double your money in 30 days. Crypto trading profit 5% daily."];
+
+function urlChecks(u){
+ const h=[];let s=0;const add=(k,why,tip,w)=>{h.push({k,why,tip});s+=w};
+ if(SHORT.test(u))add("Shortened link hides the real site","Shorteners conceal the destination, which phishers use to disguise fake pages.","Don’t tap. Type the official address yourself.",15);
+ if(BADTLD.test(u))add("Suspicious domain ending","Endings like .xyz or .top are heavily abused for throwaway scam sites.","Check the exact domain. Banks use their own well-known domains.",15);
+ if(/^http:\/\//i.test(u))add("Link is not secure (http)","Legitimate login pages use https.","Avoid entering any details.",8);
+ if(/https?:\/\/\d{1,3}(\.\d{1,3}){3}/i.test(u))add("Link uses a raw IP address","Real companies use domain names.","Do not open it.",20);
+ if(BRANDS.test(u)&&/[-.](kyc|update|verify|secure|login|reward|claim|refund)/i.test(u))add("Link imitates a known brand","Brand name plus words like kyc, verify or login on a lookalike domain is classic phishing.","Go to the real app or site directly.",22);
+ if(/@/.test(u.split("?")[0])||(u.match(/\./g)||[]).length>4)add("Confusing or very long domain","Extra dots or an @ sign are used to hide the real host.","Treat as unsafe.",12);
+ return{h,s}}
+function scan(t){
+ let s=0;const h=[];
+ R.forEach(r=>{if(r.re.test(t)){h.push({k:r.k,why:r.why,tip:r.tip});s+=r.w}});
+ (t.match(/(https?:\/\/[^\s]+|\b[\w-]+(\.[\w-]+)+\/[^\s]*)/gi)||[]).forEach(u=>{const r=urlChecks(u);h.push(...r.h);s+=r.s});
+ return{score:Math.min(100,s),hits:h}}
+function level(s){return s>=60?["🚨 High risk: very likely a scam","var(--hi)","hi"]:s>=30?["⚠️ Suspicious: be careful","var(--md)","md"]:s>0?["🟡 Low risk, but stay alert","var(--md)","md"]:["✅ No known scam patterns found","var(--lo)","lo"]}
+function fill(el,hits){el.innerHTML="";hits.forEach(x=>{const d=document.createElement("div");d.className="flag";const b=document.createElement("b");b.textContent=x.k;const p=document.createElement("small");p.textContent=x.why;d.append(b,p);el.append(d)})}
+
+let st={n:0,hi:0,md:0,lo:0,hist:[]};
+try{const x=JSON.parse(localStorage.getItem("ass")||"null");if(x&&x.hist)st=x}catch(e){}
+function save(){try{localStorage.setItem("ass",JSON.stringify(st))}catch(e){}}
+function paint(){$("s1").textContent=st.n;$("s2").textContent=st.hi;$("s3").textContent=st.md;$("s4").textContent=st.lo;
+ $("hist").textContent=st.hist.length?"Recent: "+st.hist.slice(0,5).map(h=>h.s+"/100").join(" · "):"No scans yet."}
+let last=null;
+function analyze(){
+ const t=$("t").value.trim();if(!t){$("t").focus();return}
+ const r=scan(t),L=level(r.score);last={t,r,L};
+ $("out").classList.remove("hid");$("verdict").textContent=L[0];
+ const b=$("bar");b.style.background=L[1];b.style.width=r.score+"%";$("score").textContent="Risk score: "+r.score+" / 100";
+ if(r.hits.length)fill($("flags"),r.hits);else $("flags").innerHTML='<p class="mu">Nothing matched. That doesn’t guarantee safety: if anything feels off, verify through the official app or number.</p>';
+ const tips=[...new Set(r.hits.map(h=>h.tip))];
+ if(r.score>=30)tips.push("Do not reply, click or call back. Block and report the sender.","If you already shared details or paid, call 1930 right away and inform your bank.");
+ else tips.push("When unsure, contact the organisation using the number on its official website.");
+ $("tips").innerHTML="";tips.forEach(x=>{const l=document.createElement("li");l.textContent=x;$("tips").append(l)});
+ st.n++;st[L[2]]++;st.hist.unshift({s:r.score});st.hist=st.hist.slice(0,20);save();paint();
+ $("out").scrollIntoView({behavior:"smooth",block:"start"})}
+$("go").onclick=analyze;
+$("clr").onclick=()=>{$("t").value="";$("out").classList.add("hid")};
+$("rs").onclick=()=>{st={n:0,hi:0,md:0,lo:0,hist:[]};save();paint()};
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{$("t").value=SAMPLES[b.dataset.s];analyze()});
+function report(){if(!last)return"";return"AI Scam Shield report\nRisk: "+last.r.score+"/100 – "+last.L[0]+"\nRed flags: "+(last.r.hits.map(h=>h.k).join("; ")||"none")+"\nMessage: "+last.t.slice(0,300)}
+function flash(el,m){const o=el.textContent;el.textContent=m;setTimeout(()=>el.textContent=o,1500)}
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(report());flash($("cp"),"✅ Copied")}catch(e){flash($("cp"),"Copy blocked")}};
+$("sh").onclick=async()=>{const m="⚠️ Scam warning: I checked a message with AI Scam Shield and it scored "+last.r.score+"/100. Never share OTPs or pay unknown people. Report fraud on 1930.";
+ try{if(navigator.share){await navigator.share({text:m})}else{await navigator.clipboard.writeText(m);flash($("sh"),"✅ Copied")}}catch(e){}};
+
+$("gu").onclick=()=>{
+ const u=$("u").value.trim();if(!u){$("u").focus();return}
+ const r=urlChecks(u),L=level(r.s);
+ $("uo").classList.remove("hid");$("uv").textContent=L[0];
+ let host="";try{host=new URL(/^https?:\/\//i.test(u)?u:"https://"+u).hostname}catch(e){}
+ $("ud").textContent=host?"Real domain: "+host:"Could not read the domain: treat with caution.";
+ if(r.h.length)fill($("uf"),r.h);else $("uf").innerHTML='<p class="mu">No red flags in the address itself. A clean-looking link can still be malicious, so only enter details on sites you reached yourself.</p>'};
+
+const LIB=[
+["Fake KYC / bank alert","An SMS or call says your account will be blocked unless you update KYC through a link or app.","Urgent tone, shortened or lookalike link, asks for OTP/card details.","Banks never do KYC through links. Use the official app or visit a branch."],
+["Digital arrest","Callers pose as police, CBI, customs or TRAI, claim a parcel or SIM is linked to crime, and keep you on video call demanding money.","Video-call “custody”, secrecy, threats, requests to move money to a “safe account”.","No agency does this. Hang up, call 1930, tell family."],
+["UPI collect / QR scam","You’re told to scan a QR or approve a request to “receive” money. It actually debits you.","You are asked to enter your PIN to receive; buyers on OLX/Marketplace sending QR codes.","PIN is only for sending. Decline unknown collect requests."],
+["Fake job / task scam","Part-time “like and earn” tasks pay small amounts at first, then demand deposits to unlock bigger earnings.","Telegram/WhatsApp recruiters, fees, prepaid tasks, crypto payouts.","Real jobs don’t charge you. Verify the company independently."],
+["Investment & crypto fraud","Fake trading apps and VIP groups show big paper profits but block withdrawals.","Guaranteed returns, pressure to add funds, unregistered apps.","Use only SEBI-registered brokers; check sebi.gov.in."],
+["Lottery / prize scam","A message says you won a prize and must pay tax or a fee to claim it.","Contest you never entered, processing fee, personal ID requests.","Ignore. Real prizes never need advance payment."],
+["Remote-access scam","A fake support agent asks you to install AnyDesk or TeamViewer to “fix” a refund or issue.","Share screen/code, install APK, stay on call.","Never install apps at a stranger’s request."],
+["Family-emergency / new-number scam","“Hi Mom, this is my new number”, then an urgent money request.","New number, urgency, can’t talk on call.","Call the person on their old number first."]];
+$("libc").innerHTML="<h3 style='margin-top:0'>Common scams explained</h3>";
+LIB.forEach(x=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=x[0];d.append(s);
+ [["How it works",x[1]],["Red flags",x[2]],["Protect yourself",x[3]]].forEach(p=>{const e=document.createElement("p");const b=document.createElement("b");b.textContent=p[0]+": ";e.append(b,p[1]);d.append(e)});$("libc").append(d)});
+
+const Q=[
+["A caller says you’re under “digital arrest” and must stay on video call. What do you do?",["Cooperate until it’s cleared","Hang up and call 1930","Transfer money to a safe account"],1,"No agency arrests people over video call. Disconnect and report."],
+["Your “bank” SMS asks you to share an OTP to stop account blocking.",["Share it quickly","Ignore it and check the official app","Reply asking why"],1,"OTPs are for you alone. Banks never ask for them."],
+["To receive money from a buyer, they ask you to enter your UPI PIN.",["Enter it","Refuse: PIN is only for sending","Enter half of it"],1,"Receiving money never needs a PIN."],
+["A recruiter asks for a ₹500 registration fee for a work-from-home job.",["Pay, it’s small","Ask for a receipt","Refuse: real jobs don’t charge you"],2,"Small fees are bait. Bigger deposits follow."],
+["Which link is safest to trust for SBI?",["sbi-kyc-update.xyz","onlinesbi.sbi (typed yourself)","bit.ly/sbi-update"],1,"Type official addresses yourself or use the official app."],
+["You lost money to a scam. What’s the first step?",["Wait a week","Call 1930 right away","Post about it and wait"],1,"Fast reporting improves the chance of freezing funds."]];
+let qi=0,qs=0;
+function qshow(){const c=$("qc");c.innerHTML="";
+ if(qi>=Q.length){const h=document.createElement("h3");h.style.marginTop="0";h.textContent="Score: "+qs+" / "+Q.length;const p=document.createElement("p");p.textContent=qs>=5?"Excellent. You’re hard to fool!":qs>=3?"Good, but review the Scam library.":"Please read the Scam library and golden rules.";const b=document.createElement("button");b.className="p";b.textContent="Try again";b.onclick=()=>{qi=0;qs=0;qshow()};c.append(h,p,b);return}
+ const q=Q[qi],h=document.createElement("h3");h.style.marginTop="0";h.textContent="Q"+(qi+1)+"/"+Q.length+": "+q[0];c.append(h);
+ const ex=document.createElement("p");ex.className="mu";
+ q[1].forEach((o,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=()=>{c.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add("ok");else if(j===i)x.classList.add("no")});
+   if(i===q[2])qs++;ex.textContent=q[3];const n=document.createElement("button");n.className="p";n.textContent=qi===Q.length-1?"See score":"Next";n.onclick=()=>{qi++;qshow()};c.append(ex,n)};c.append(b)})}
+qshow();
+
+$("nav").onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;
+ document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("hid",s.id!==t));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b===e.target))};
+$("th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+paint();
+</script>
+</body>
+</html>
