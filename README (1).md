@@ -57,10 +57,6 @@ Digital fraud in India is rising fast: fake KYC alerts, "digital arrest" calls, 
 | Family-emergency & romance bait | "I'm in trouble, send money" |
 | Malicious links | `bit.ly`, `.xyz`, IP addresses, lookalike bank domains |
 
-## 🖼️ Screenshots
-
-> Add screenshots here after deployment, e.g. `![Home](screenshots/home.png)`
-
 ## 🚀 Getting Started
 
 ### Run locally
@@ -68,27 +64,6 @@ Digital fraud in India is rising fast: fake KYC alerts, "digital arrest" calls, 
 git clone https://github.com/YOUR-USERNAME/ai-scam-shield.git
 cd ai-scam-shield
 # open index.html in any browser
-```
-
-### Deploy for free (GitHub Pages)
-1. Push the repo to GitHub (public).
-2. Go to **Settings → Pages**.
-3. Set **Branch: `main`**, **Folder: `/ (root)`**, then **Save**.
-4. Your site goes live at `https://YOUR-USERNAME.github.io/ai-scam-shield/`.
-
-Netlify and Vercel also work: import the repo or drag and drop the folder.
-
-## 🧠 How It Works
-
-1. A rule engine in `index.html` holds weighted regex patterns, one per scam category.
-2. Each match adds to the risk score (capped at 100) and attaches a plain-language explanation and prevention tip.
-3. A separate URL analyser checks every link for shorteners, risky domain endings, raw IPs, missing HTTPS and brand-lookalike patterns.
-4. The result is rendered as a verdict, a meter, a list of flags and an action checklist.
-
-To add a new scam type, append an entry to the `R` array in `index.html`:
-
-```js
-{k:"Name of the flag", w:20, re:/pattern/i, why:"Why it is dangerous", tip:"What to do"}
 ```
 
 ## 🗂️ Project Structure
