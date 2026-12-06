@@ -2,8 +2,6 @@
 
 Paste a suspicious SMS, WhatsApp message, email or link. Scam Shield scores the risk, **explains** which red flags it found, and tells you how to **prevent** harm. It also lists Indian reporting channels (1930, cybercrime.gov.in).
 
-**Live demo:** _add your deployed link here_
-
 ## Features
 - Risk score (0–100) with a clear verdict
 - Detects: OTP/PIN requests, fake KYC, digital-arrest threats, lottery/prize bait, job and loan fee scams, UPI collect/QR tricks, remote-access apps, fake investments, shortened/lookalike links
